@@ -27,33 +27,21 @@ public:
 class Playlist
 {
 private: //  I deleted char songs and int capacity on the principele of Abstragation.
-	int _maxSym;
 	int _maxSongs;
 	int _counter;
 	char** songList;
 public:
 	Playlist(int maxSongs)
 	{
-		_maxSym = 15;
 		_counter = 0;
 		songList = new char*[maxSongs];
-		for (int i = 0; i < maxSongs; i++)
-		{
-			songList[i] = new char[15];
-		}
 		_maxSongs = maxSongs;
 	}
 	void addSong(const char* songName)
 	{
-		if (strlen(songName) > 15)
-		{
-			cout << "This song name is too long or you entered nothing";
-		}
-		else
-		{
-			strcpy_s(songList[_counter], strlen(songName) + 1, songName);
-			_counter++;
-		}
+		songList[_counter] = new char[strlen(songName) + 1];
+		strcpy_s(songList[_counter], strlen(songName) + 1, songName);
+		_counter++;
 	}
 	~Playlist()
 	{
